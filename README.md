@@ -1,7 +1,6 @@
 # 💍 Hochzeits-Tischordnung – Summe oder Fairness? – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-tischordnung-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-tischordnung-demo.streamlit.app/)**
 
 Fall-Demo im Portfolio von [Sebastian Hanisch](https://sebastianhanisch.net) (Operations Research und Machine Learning), Themenseite [Sitzplätze optimieren](https://sebastianhanisch.net/sitzplaetze-optimieren.html) (zusammen mit [sitzplatz-demo](https://github.com/sebastian-hanisch/sitzplatz-demo) und [boarding-demo](https://github.com/sebastian-hanisch/boarding-demo)).
 Nach einer Suche in den READMEs des Portfolios (Stand 2026-11-11) die erste Demo mit **Beziehungsgewichten beider Vorzeichen und Mehrfach-Gruppierung unter Kapazität** (kapazitiertes Clique-Partitioning, Korrelationsclustering mit Tischgröße); die Nachbarn
