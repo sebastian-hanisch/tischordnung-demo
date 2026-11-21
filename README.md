@@ -83,7 +83,7 @@ Das Aufrunden bei Familienfehden als Ursache ist eine Deutung, nicht gemessen. D
 ## Ehrliche Grenzen
 
 - **Erzeugte Beziehungen:** Gewichte, Familiengröße, Dichten und Feindanteile sind Annahmen; ob echte Listen dichter oder dünner sind, ist offen.
-- **Best bekannt statt bewiesen:** die Summe ist der beste Wert aller Läufe; die Summe wird nur im Tab Exakt und nur bis 24 Gäste, und dort oft nicht, bewiesen; das Mindest-Glück der Fairness-Lösung weist die App bis 24 Gäste mit Beweis-Status aus. Standard-Ganzzahlmodelle enden früh (SAS-Blogbeitrag 2014); Spaltenerzeugung (Branch-and-Price) ist nicht umgesetzt.
+- **Best bekannt statt bewiesen:** die Summe ist der beste Wert aller Läufe; die Summe wird nur im Tab Exakt und nur bis 24 Gäste, und dort oft nicht, bewiesen; das Mindest-Glück der Fairness-Lösung weist die App bis 24 Gäste mit Beweis-Status aus. Standard-Ganzzahlmodelle enden früh (SAS-Blogbeitrag 2014); Spaltengenerierung (Branch-and-Price) ist nicht umgesetzt.
 - **Fairness über 24 Gäste ist Heuristik** und liegt bei einem Teil der Instanzen unter dem bewiesenen Wert (Tabelle oben); die Prozentzahlen hängen von der Behandlung der Gleichstände ab.
 - **Kleine Messbasis:** 30 Instanzen mit 24 Gästen; die Fairness-Zählung (15 von 25) hängt an der Instanzmenge.
 - **Stabilität** ist eine Obergrenze des nötigen Versatzes (nur die gefundenen gleich guten Aufteilungen werden verglichen) und ist bei 24 Gästen gemessen; für kleinere Größen gibt es keine Messung, bei 48 Gästen streute die Suche in der Vormessung selbst.
@@ -131,7 +131,7 @@ Das Aufrunden bei Familienfehden als Ursache ist eine Deutung, nicht gemessen. D
 
 - **Einlesen eigener Gästelisten und PDF-Export der Tischliste:** die Gäste sind erzeugt; eigene Listen wären personenbezogene Daten.
 - **Harte Feinde im Hauptmodell, Sitznähe zum Brautpaar, Tischformen, Alters- und Familienstruktur:** nicht gemessen.
-- **Spaltenerzeugung (Branch-and-Price) und Schnittebenen:** hier nicht umgesetzt (zu Spaltenerzeugung: SAS-Blogbeitrag „Do you have an Uncle Louie?“, 2014, eingesehen).
+- **Spaltengenerierung (Branch-and-Price) und Schnittebenen:** hier nicht umgesetzt (zu Spaltengenerierung: SAS-Blogbeitrag „Do you have an Uncle Louie?“, 2014, eingesehen).
 - **Lineare Sitzreihe (Bandbreite):** die Sitzfolge zeigt nur den runden Tisch.
 
 ## Lokal ausführen

@@ -7,7 +7,7 @@ METHOD_DESCRIPTIONS = [
     ("Umzugsstrafe", "Neuberechnung nach einer Änderung mit Annealing von der alten Aufteilung aus; jeder Gast, der den Tisch wechselt, kostet die gewählte Zahl Punkte."),
     ("CP-SAT (exakt)", "Ganzzahliges Modell mit Beweis-Status: OPTIMAL heißt bewiesen, FEASIBLE heißt Zeitgrenze erreicht. Tab 🧮 Exakt, nur bis 24 Gäste."),
     ("Held-Karp (Sitzfolge)", "Exakte Reihenfolge der Gäste an einem runden Tisch: größtes Gewicht über alle Hamiltonkreise, bis 12 Plätze."),
-    ("Mengenpartitionierung, Spaltenerzeugung", "Nicht in der App: In den Tests prüft eine Mengenpartitionierung mit allen zulässigen Tischen (HiGHS) kleine Instanzen. Spaltenerzeugung (Branch-and-Price), die in einem SAS-Blogbeitrag (2014) Instanzen mit 70 Gästen löst, ist nicht umgesetzt."),
+    ("Mengenpartitionierung, Spaltengenerierung", "Nicht in der App: In den Tests prüft eine Mengenpartitionierung mit allen zulässigen Tischen (HiGHS) kleine Instanzen. Spaltengenerierung (Branch-and-Price), die in einem SAS-Blogbeitrag (2014) Instanzen mit 70 Gästen löst, ist nicht umgesetzt."),
 ]
 
 ASSUMPTIONS_MARKDOWN = """
