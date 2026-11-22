@@ -76,7 +76,7 @@ def polish(W, k, cap, pool, share, time_limit=None):
 
 
 def analyse(settings: Settings, polish_fair: bool = True) -> Analysis:
-    """Summen-Lösung (Lokalsuche 30 Starts + Annealing) und Fairness-Lösung (Zielwert-Annealing mit Summen-Untergrenze, bis 24 Gäste von CP-SAT nachgebessert) auf der Instanz der Einstellungen."""
+    """Summen-Lösung (Lokalsuche 30 Starts + Simulated Annealing) und Fairness-Lösung (Simulated Annealing mit Zielwert und Summen-Untergrenze, bis 24 Gäste von CP-SAT nachgebessert) auf der Instanz der Einstellungen."""
     W, labels, k = build(settings)
     pool = A.solution_pool(W, k, settings.cap, settings.run_seed)
     share = settings.share / 100.0
@@ -152,7 +152,7 @@ def change_experiment(settings: Settings, a: Analysis, pair_seed: int | None = N
 
 
 def search_table(settings: Settings, a: Analysis):
-    """Wie weit reicht die Suche? Wert und Lücke zum besten bekannten Wert für Lokalsuche mit 1, 10 und 30 Starts und für Annealing."""
+    """Wie weit reicht die Suche? Wert und Lücke zum besten bekannten Wert für Lokalsuche mit 1, 10 und 30 Starts und für Simulated Annealing."""
     W, k, cap = a.W, a.k, settings.cap
     n = len(W)
     rng = np.random.default_rng(settings.run_seed + 3)
@@ -163,7 +163,7 @@ def search_table(settings: Settings, a: Analysis):
         {"name": "Lokalsuche, 1 Start", "value": local[0]},
         {"name": "Lokalsuche, 10 Starts", "value": max(local[:10])},
         {"name": f"Lokalsuche, {C.LS_STARTS} Starts", "value": max(local)},
-        {"name": f"Annealing, {C.ANNEAL_STEPS} Schritte", "value": anneal_val},
+        {"name": f"Simulated Annealing, {C.ANNEAL_STEPS} Schritte", "value": anneal_val},
     ]
     for r in rows:
         r["gap"] = 100.0 * (best - r["value"]) / best if best > 0 else 0.0

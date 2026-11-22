@@ -53,7 +53,7 @@ Die Stabilität ist bei 24 Gästen gemessen; bei 48 Gästen streute die Suche in
 | Verfahren | Beschreibung |
 |---|---|
 | Lokalsuche, Mehrfachstart | 30 Starts, Verschieben und Tauschen, bestes Verbessern |
-| Annealing | Summe; Fairness-Suche mit Zielwert und Summen-Untergrenze; Umzugsstrafe bei der Neuberechnung |
+| Simulated Annealing | Summe; Fairness-Suche mit Zielwert und Summen-Untergrenze; Umzugsstrafe bei der Neuberechnung |
 | CP-SAT | Nachbesserung der Fairness-Lösung und Tab Exakt, mit Beweis-Status |
 | Held-Karp | Sitzfolge am runden Tisch, exakt bis 12 Plätze |
 | Mengenpartitionierung (HiGHS) | nur in den Tests, als zweiter Rechenweg für kleine Instanzen |
@@ -93,7 +93,7 @@ Das Aufrunden bei Familienfehden als Ursache ist eine Deutung, nicht gemessen. D
 ## Tests
 
 - **Kern gegen Handrechnung** an einer Mini-Instanz (6 Gäste, 2 Tische zu 3; Summe 17, Mindest-Glück 3), Invarianten der Suche, Held-Karp (`tests/test_algorithm.py`).
-- **Orakel** (`tests/test_oracle_tischordnung.py`): Vollaufzählung aller Aufteilungen (n = 8) gegen Lokalsuche und Annealing, CP-SAT gegen die Aufzählung (Summe, Maximin und Maximin unter Summen-Untergrenze), Mengenpartitionierung mit HiGHS (n = 9) als dritter Weg,
+- **Orakel** (`tests/test_oracle_tischordnung.py`): Vollaufzählung aller Aufteilungen (n = 8) gegen Lokalsuche und Simulated Annealing, CP-SAT gegen die Aufzählung (Summe, Maximin und Maximin unter Summen-Untergrenze), Mengenpartitionierung mit HiGHS (n = 9) als dritter Weg,
   Held-Karp gegen alle Reihenfolgen, Umbenennung der Tische, positives Gewicht senkt das Optimum nie, Planted-Fall, Feindpaar-Zulässigkeit einer Clique.
 - **Verdikte** als reine Funktionen mit handgesetzten Zeilen (`tests/test_verdicts.py`); **Randfälle** (ein Gast, zwei Gäste, alle Gewichte null oder negativ, ein Tisch für alle, Reglergrenzen; `tests/test_edge_cases.py`).
 - **Presets, Experimente, Layout, Oberfläche** (AppTest: jeder Button, jeder Regler am Minimum und Maximum), **Footer**, **Laufzeit-Importe**.
@@ -111,7 +111,7 @@ Das Aufrunden bei Familienfehden als Ursache ist eine Deutung, nicht gemessen. D
 | `data/tis_results.json` | vorgerechnete Messreihen (Fairness mit Beweis, Stabilität, Feindpaare und Tischzahl, Sitzfolge) |
 | `requirements-dev.txt` | Laufzeit plus pytest |
 | `requirements.txt` | Laufzeit-Bibliotheken (ungepinnt) |
-| `tis_algorithm.py` | Kern: Zielgrößen, Lokalsuche, Annealing, Fairness-Suche, Änderung, Zulässigkeitsprüfer |
+| `tis_algorithm.py` | Kern: Zielgrößen, Lokalsuche, Simulated Annealing, Fairness-Suche, Änderung, Zulässigkeitsprüfer |
 | `tis_constants.py` | Regler-Grenzen, feste Annahmen, Rechenbudget, Farben, Presets |
 | `tis_evaluation.py` | Verdikte und Zusammenfassungen der Messreihen |
 | `tis_exact.py` | CP-SAT (Summe, Maximin) mit Beweis-Status |

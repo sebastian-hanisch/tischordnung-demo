@@ -2,9 +2,9 @@
 
 METHOD_DESCRIPTIONS = [
     ("Lokalsuche, Mehrfachstart", "Von einer zufälligen Aufteilung aus wird immer der beste Zug ausgeführt (einen Gast auf einen Tisch mit freiem Platz verschieben oder zwei Gäste tauschen), bis kein Zug die Summe erhöht. 30 Starts, das beste Ergebnis zählt."),
-    ("Annealing auf der Summe", "Zufällige Züge, schlechtere werden mit sinkender Wahrscheinlichkeit angenommen. Findet oft, was die Lokalsuche verpasst. Ein Lauf mit 40000 Schritten."),
-    ("Fairness-Suche", "Annealing mit Zielwert m für das Mindest-Glück: gezählt wird die Summe der Fehlbeträge unter m, dazu eine Untergrenze für die Gesamt-Summe (die gewählten Prozent der besten bekannten Summe). m steigt, solange ein Lauf gelingt. Heuristik: das gefundene Mindest-Glück ist eine Untergrenze des möglichen."),
-    ("Umzugsstrafe", "Neuberechnung nach einer Änderung mit Annealing von der alten Aufteilung aus; jeder Gast, der den Tisch wechselt, kostet die gewählte Zahl Punkte."),
+    ("Simulated Annealing auf der Summe", "Zufällige Züge, schlechtere werden mit sinkender Wahrscheinlichkeit angenommen. Findet oft, was die Lokalsuche verpasst. Ein Lauf mit 40000 Schritten."),
+    ("Fairness-Suche", "Simulated Annealing mit Zielwert m für das Mindest-Glück: gezählt wird die Summe der Fehlbeträge unter m, dazu eine Untergrenze für die Gesamt-Summe (die gewählten Prozent der besten bekannten Summe). m steigt, solange ein Lauf gelingt. Heuristik: das gefundene Mindest-Glück ist eine Untergrenze des möglichen."),
+    ("Umzugsstrafe", "Neuberechnung nach einer Änderung mit Simulated Annealing von der alten Aufteilung aus; jeder Gast, der den Tisch wechselt, kostet die gewählte Zahl Punkte."),
     ("CP-SAT (exakt)", "Ganzzahliges Modell mit Beweis-Status: OPTIMAL heißt bewiesen, FEASIBLE heißt Zeitgrenze erreicht. Tab 🧮 Exakt, nur bis 24 Gäste."),
     ("Held-Karp (Sitzfolge)", "Exakte Reihenfolge der Gäste an einem runden Tisch: größtes Gewicht über alle Hamiltonkreise, bis 12 Plätze."),
     ("Mengenpartitionierung, Spaltengenerierung", "Nicht in der App: In den Tests prüft eine Mengenpartitionierung mit allen zulässigen Tischen (HiGHS) kleine Instanzen. Spaltengenerierung (Branch-and-Price), die in einem SAS-Blogbeitrag (2014) Instanzen mit 70 Gästen löst, ist nicht umgesetzt."),
