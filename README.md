@@ -42,7 +42,7 @@ Die Beziehungen sind **erzeugt** (Familien von etwa 6 Gästen mit überwiegend F
 | Sitzfolge | Nachbarschafts-Ziel: nur Gäste nebeneinander am runden Tisch zählen | Modell, fest |
 
 **Grenzen:** keine echten Gästelisten, keine Sitznähe zum Brautpaar, keine Alters- oder Familienstruktur über die erzeugten Familien hinaus, keine Tischformen, kein Einlesen eigener Listen. Feindschaften sind weich
-(Gewicht), nur die Fehde-Experimente behandeln harte Feindpaare. Das gefundene Gesamt-Glück ist der beste bekannte Wert, kein bewiesenes Optimum: die beste bekannte Summe wird nur im Tab Exakt und nur bis 24 Gäste bewiesen (und dort oft nicht); das Mindest-Glück der Fairness-Lösung weist die App bis 24 Gäste mit Beweis-Status aus.
+(Gewicht), nur die Fehde-Experimente behandeln harte Feindpaare. Das gefundene Gesamt-Glück ist der beste bekannte Wert, kein bewiesenes Optimum: die beste bekannte Summe wird nur im Tab Exakt und nur bis 24 Gäste bewiesen (und auch dort nicht immer); das Mindest-Glück der Fairness-Lösung weist die App bis 24 Gäste mit Beweis-Status aus.
 
 **Bekannte Probleme und Unsicherheiten:** Die Fairness-Lösung ist eine Heuristik und liegt bei manchen Instanzen unter dem Wert, den CP-SAT beweist (der Tab Exakt zeigt den Unterschied). Die Fairness-Prozentzahlen hängen davon ab,
 wie Gleichstände in der Summe entschieden werden: hier zugunsten des Mindest-Glücks. „Gäste versetzt“ ist eine Obergrenze des nötigen Versatzes, weil es mehrere gleich gute Aufteilungen geben kann und nur die gefundenen verglichen werden (die nächstgelegene zählt).
@@ -83,12 +83,21 @@ Das Aufrunden bei Familienfehden als Ursache ist eine Deutung, nicht gemessen. D
 ## Ehrliche Grenzen
 
 - **Erzeugte Beziehungen:** Gewichte, Familiengröße, Dichten und Feindanteile sind Annahmen; ob echte Listen dichter oder dünner sind, ist offen.
-- **Best bekannt statt bewiesen:** die Summe ist der beste Wert aller Läufe; die Summe wird nur im Tab Exakt und nur bis 24 Gäste, und dort oft nicht, bewiesen; das Mindest-Glück der Fairness-Lösung weist die App bis 24 Gäste mit Beweis-Status aus. Standard-Ganzzahlmodelle enden früh (SAS-Blogbeitrag 2014); Spaltengenerierung (Branch-and-Price) ist nicht umgesetzt.
+- **Best bekannt statt bewiesen:** die Summe ist der beste Wert aller Läufe; die Summe wird nur im Tab Exakt und nur bis 24 Gäste, und auch dort nicht immer, bewiesen; das Mindest-Glück der Fairness-Lösung weist die App bis 24 Gäste mit Beweis-Status aus. Spaltengenerierung (Branch-and-Price) ist nicht umgesetzt.
 - **Fairness über 24 Gäste ist Heuristik** und liegt bei einem Teil der Instanzen unter dem bewiesenen Wert (Tabelle oben); die Prozentzahlen hängen von der Behandlung der Gleichstände ab.
 - **Kleine Messbasis:** 30 Instanzen mit 24 Gästen; die Fairness-Zählung (15 von 25) hängt an der Instanzmenge.
 - **Stabilität** ist eine Obergrenze des nötigen Versatzes (nur die gefundenen gleich guten Aufteilungen werden verglichen) und ist bei 24 Gästen gemessen; für kleinere Größen gibt es keine Messung, bei 48 Gästen streute die Suche in der Vormessung selbst.
 - **Sitzfolge:** das Nachbarschafts-Ziel ist ein Modell, keine Bewertung echter Hochzeiten.
-- **Quellen** nur nach Titel oder Abstract gesehen (Lewis und Carroll 2016; Bansal, Blum und Chawla 2004; Grötschel und Wakabayashi 1989; Sørensen und Letchford 2024); die Demo stützt keine Aussage auf ihren Volltext.
+
+## Literatur
+
+Die Zahlen dieser Demo stammen aus eigenen Messungen, nicht aus diesen Arbeiten.
+
+- **M. Grötschel, Y. Wakabayashi (1989)**, [„A cutting plane algorithm for a clustering problem“](https://users.ime.usp.br/~yw/papers/PhD/cutting-plane-clustering-mathprog.pdf), *Mathematical Programming* 45, 59–96: Clique-Partitioning als Modell einer Clusteraufgabe und ein Schnittebenenverfahren dafür (ohne Platz- oder Tischgrenze).
+- **N. Bansal, A. Blum, S. Chawla**, „Correlation clustering“, *Machine Learning*, gelesen in der [Vorabfassung vom Oktober 2003](https://www.cs.cmu.edu/~shuchi/papers/clusteringfull.pdf): Clustern auf einem vollständigen Graphen, dessen Kanten als ähnlich oder verschieden markiert sind.
+- **M. M. Sørensen, A. N. Letchford**, [„CP-Lib: Benchmark instances of the clique partitioning problem“](https://www.lancaster.ac.uk/staff/letchfoa/articles/cp-lib.pdf), Manuskript, angekündigt für *Mathematical Programming Computation*: Definition des Clique-Partitioning und eine Sammlung von Testinstanzen.
+- **R. Lewis, F. Carroll (2016)**, [„Creating seating plans: a practical application“](https://rhydlewis.eu/papers/LewisCarroll.pdf), *Journal of the Operational Research Society*, gelesen in der Autorenfassung: Tischplanung mit Gewichten zwischen Gästen; ein kommerzieller Ganzzahllöser lieferte dort in keinem Versuch einen Optimalitätsbeweis (Zeitgrenzen 5 und 600 s, andere Zielgröße als hier).
+- **M. Galati (2014)**, [„Do you have an Uncle Louie? Optimal wedding seat assignments“](https://blogs.sas.com/content/operations/2014/11/10/do-you-have-an-uncle-louie-optimal-wedding-seat-assignments/), SAS-Blog (kein Fachaufsatz): 70 Gäste, höchstens 6 je Tisch, minimiert wird die Summe der größten Unzufriedenheit je Tisch; der Standard-Ganzzahllöser hat nach einer Stunde keinen Beweis, eine Dantzig-Wolfe-Zerlegung mit Ryan-Foster-Verzweigung beweist in rund 102 s.
 
 ## Tests
 
@@ -131,7 +140,7 @@ Das Aufrunden bei Familienfehden als Ursache ist eine Deutung, nicht gemessen. D
 
 - **Einlesen eigener Gästelisten und PDF-Export der Tischliste:** die Gäste sind erzeugt; eigene Listen wären personenbezogene Daten.
 - **Harte Feinde im Hauptmodell, Sitznähe zum Brautpaar, Tischformen, Alters- und Familienstruktur:** nicht gemessen.
-- **Spaltengenerierung (Branch-and-Price) und Schnittebenen:** hier nicht umgesetzt (zu Spaltengenerierung: SAS-Blogbeitrag „Do you have an Uncle Louie?“, 2014, eingesehen).
+- **Spaltengenerierung (Branch-and-Price), Dantzig-Wolfe-Zerlegung und Schnittebenen:** hier nicht umgesetzt (siehe Literatur).
 - **Lineare Sitzreihe (Bandbreite):** die Sitzfolge zeigt nur den runden Tisch.
 
 ## Lokal ausführen

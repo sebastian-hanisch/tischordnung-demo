@@ -2,12 +2,12 @@
 
 METHOD_DESCRIPTIONS = [
     ("Lokalsuche, Mehrfachstart", "Von einer zufälligen Aufteilung aus wird immer der beste Zug ausgeführt (einen Gast auf einen Tisch mit freiem Platz verschieben oder zwei Gäste tauschen), bis kein Zug die Summe erhöht. 30 Starts, das beste Ergebnis zählt."),
-    ("Simulated Annealing auf der Summe", "Zufällige Züge, schlechtere werden mit sinkender Wahrscheinlichkeit angenommen. Findet oft, was die Lokalsuche verpasst. Ein Lauf mit 40000 Schritten."),
+    ("Simulated Annealing auf der Summe", "Zufällige Züge, schlechtere werden mit sinkender Wahrscheinlichkeit angenommen. Ein Lauf mit 40000 Schritten."),
     ("Fairness-Suche", "Simulated Annealing mit Zielwert m für das Mindest-Glück: gezählt wird die Summe der Fehlbeträge unter m, dazu eine Untergrenze für die Gesamt-Summe (die gewählten Prozent der besten bekannten Summe). m steigt, solange ein Lauf gelingt. Heuristik: das gefundene Mindest-Glück ist eine Untergrenze des möglichen."),
     ("Umzugsstrafe", "Neuberechnung nach einer Änderung mit Simulated Annealing von der alten Aufteilung aus; jeder Gast, der den Tisch wechselt, kostet die gewählte Zahl Punkte."),
     ("CP-SAT (exakt)", "Ganzzahliges Modell mit Beweis-Status: OPTIMAL heißt bewiesen, FEASIBLE heißt Zeitgrenze erreicht. Tab 🧮 Exakt, nur bis 24 Gäste."),
     ("Held-Karp (Sitzfolge)", "Exakte Reihenfolge der Gäste an einem runden Tisch: größtes Gewicht über alle Hamiltonkreise, bis 12 Plätze."),
-    ("Mengenpartitionierung, Spaltengenerierung", "Nicht in der App: In den Tests prüft eine Mengenpartitionierung mit allen zulässigen Tischen (HiGHS) kleine Instanzen. Spaltengenerierung (Branch-and-Price), die in einem SAS-Blogbeitrag (2014) Instanzen mit 70 Gästen löst, ist nicht umgesetzt."),
+    ("Mengenpartitionierung, Zerlegung", "Nicht in der App: In den Tests prüft eine Mengenpartitionierung mit allen zulässigen Tischen (HiGHS) kleine Instanzen. Eine Dantzig-Wolfe-Zerlegung mit Ryan-Foster-Verzweigung, mit der ein SAS-Blogbeitrag (M. Galati, 2014) eine Instanz mit 70 Gästen und anderer Zielgröße (Summe der größten Unzufriedenheit je Tisch) beweisbar löst, ist nicht umgesetzt."),
 ]
 
 ASSUMPTIONS_MARKDOWN = """
@@ -25,7 +25,7 @@ ASSUMPTIONS_MARKDOWN = """
 | Sitzfolge | Nachbarschafts-Ziel: nur Gäste nebeneinander am runden Tisch zählen | Modell, fest |
 
 **Grenzen:** keine echten Gästelisten, keine Sitznähe zum Brautpaar, keine Alters- oder Familienstruktur über die erzeugten Familien hinaus, keine Tischformen, kein Einlesen eigener Listen. Feindschaften sind weich
-(Gewicht), nur die Fehde-Experimente behandeln harte Feindpaare. Das gefundene Gesamt-Glück ist der beste bekannte Wert, kein bewiesenes Optimum: die beste bekannte Summe wird nur im Tab Exakt und nur bis 24 Gäste bewiesen (und dort oft nicht); das Mindest-Glück der Fairness-Lösung weist die App bis 24 Gäste mit Beweis-Status aus.
+(Gewicht), nur die Fehde-Experimente behandeln harte Feindpaare. Das gefundene Gesamt-Glück ist der beste bekannte Wert, kein bewiesenes Optimum: die beste bekannte Summe wird nur im Tab Exakt und nur bis 24 Gäste bewiesen (und auch dort nicht immer); das Mindest-Glück der Fairness-Lösung weist die App bis 24 Gäste mit Beweis-Status aus.
 
 **Bekannte Probleme und Unsicherheiten:** Die Fairness-Lösung ist eine Heuristik und liegt bei manchen Instanzen unter dem Wert, den CP-SAT beweist (der Tab Exakt zeigt den Unterschied). Die Fairness-Prozentzahlen hängen davon ab,
 wie Gleichstände in der Summe entschieden werden: hier zugunsten des Mindest-Glücks. „Gäste versetzt“ ist eine Obergrenze des nötigen Versatzes, weil es mehrere gleich gute Aufteilungen geben kann und nur die gefundenen verglichen werden (die nächstgelegene zählt).

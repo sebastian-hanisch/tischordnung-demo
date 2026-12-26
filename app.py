@@ -268,7 +268,7 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
             st.info(f"Der exakte Weg ist auf höchstens {C.EXACT_N_MAX} Gäste begrenzt: darüber beweist CP-SAT in der Zeitgrenze meist nichts mehr.")
         else:
             st.markdown(f"CP-SAT löst das Modell mit Beweis-Status (Zeitgrenze {C.EXACT_TIME} Sekunden, {C.EXACT_WORKERS} Arbeiter). Das **Mindest-Glück** unter der Summen-Untergrenze der Fairness-Lösung ist hier meist beweisbar; "
-                        "die **Summe** selbst oft nicht (dann zeigt der Status FEASIBLE statt OPTIMAL).")
+                        "die **Summe** selbst nicht immer (dann zeigt der Status FEASIBLE statt OPTIMAL).")
             c_a, c_b = st.columns(2)
             if c_a.button("Mindest-Glück beweisen (Fairness)", key="exact_fair_start"):
                 st.session_state["exact_done"] = ("maximin", settings)
@@ -333,7 +333,7 @@ with st.expander("📐 Mathematische Formulierung"):
 with st.expander("🚧 Wo die Annahmen enden"):
     st.markdown(
         "- **Erzeugte Beziehungen:** die Gewichte (−5 bis 5), die Familien und die Feindanteile sind Annahmen. Ob echte Gästelisten dichter oder dünner sind, ist offen.\n"
-        "- **Best bekannt statt bewiesen:** die Summe ist der beste Wert aller Läufe. Die Summe wird nur im Tab Exakt und nur bis 24 Gäste bewiesen (und dort oft nicht), das Mindest-Glück der Fairness-Lösung bis 24 Gäste mit Beweis-Status; bei Standard-Ganzzahlmodellen endet der Beweis früh (ein SAS-Blogbeitrag von 2014 nennt Spaltengenerierung als Ausweg).\n"
+        "- **Best bekannt statt bewiesen:** die Summe ist der beste Wert aller Läufe. Die Summe wird nur im Tab Exakt und nur bis 24 Gäste bewiesen (und auch dort nicht immer), das Mindest-Glück der Fairness-Lösung bis 24 Gäste mit Beweis-Status; mit einem Standard-Ganzzahlmodell kann der Beweis ausbleiben (im [SAS-Blog von M. Galati, 2014](https://blogs.sas.com/content/operations/2014/11/10/do-you-have-an-uncle-louie-optimal-wedding-seat-assignments/), mit 70 Gästen und anderer Zielgröße, nach einer Stunde kein Beweis, mit einer Dantzig-Wolfe-Zerlegung nach rund 102 s).\n"
         "- **Fairness ist eine Heuristik:** sie kann unter dem Wert liegen, den CP-SAT beweist; die Prozentzahlen hängen von der Behandlung der Gleichstände ab.\n"
         "- **Stabilität:** der Versatz ist eine Obergrenze des nötigen (es kann mehrere gleich gute Aufteilungen geben), und er ist bei 24 Gästen gemessen; bei 48 Gästen streute die Suche in der Vormessung selbst, für Größen dazwischen gibt es keine Messung.\n"
         "- **Tischzahl:** Bei den zufälligen Instanzen von Experiment 1 änderte ein einzelnes zusätzliches Feindpaar sie nie, eine Familienfehde in einem kleinen Teil der Fälle (Zahlen dort); als Aufrunden gedeutet, nicht gemessen. Allgemein kann auch ein einzelnes Paar die Tischzahl ändern (zwei Gäste, ein Tisch mit zwei Plätzen).\n"
